@@ -35,6 +35,9 @@ struct BwdParams {
     int causal, win_left, win_right;
     int dropout; unsigned long long drop_seed; float dropout_p, keep_scale;
     int shQ,shK,shV,shdO;
+    int probe;                   // 1 = зонд: пропустить второй GEMM (результат неверен, только замер).
+                                 // Поле есть и в backward.hip — структура обязана совпадать бит-в-бит;
+                                 // без него ядро читает мусор за пределами переданной копии струтктуры.
 };
 
 // --- decode с KV-кэшем (fa_decode.hip) ---
